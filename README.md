@@ -9,7 +9,7 @@
 | builds | ps |
 | abi | 1 |
 
-Saves the whole desktop, one monitor or a rectangle to an image file. A package for [nkcmd](https://github.com/slnknrr-dev/nkcmd-cli-in-batchfile), the command set for Windows in one batch file: it does nothing on its own, run it through `nkcmd`. Build: PowerShell.
+Saves the whole desktop, one monitor or a rectangle to an image file. A package for [nkcmd](https://github.com/slnknrr-dev/nkcmd-cli-in-batchfile), the command set for Windows in one batch file: it does nothing on its own, run it through `nkcmd`. Builds: PowerShell.
 
 ## Install
 
@@ -33,7 +33,7 @@ call nkcmd screenshot "%USERPROFILE%\Desktop\shot.png" monitor 0
 
 The capture is in real pixels also on scaled displays (the process declares itself DPI-aware). The first run compiles a small helper into `%LOCALAPPDATA%\nkcmd.cli\native` once; later runs load it. It needs an interactive desktop: a service or a locked session captures black or fails.
 
-From another batch file, call it with `call nkcmd screenshot ...`. `for /f` reads the output but loses the errorlevel; read the errorlevel from a direct `call`. An errorlevel below zero is an error of nkcmd or of the call: -1 bad arguments, -5 not supported by this build or this Windows.
+From another batch file, call it with `call nkcmd screenshot ...`. `for /f` reads the output but loses the errorlevel; read the errorlevel from a direct `call`. An errorlevel below zero is an error of nkcmd or of the call: -1 bad arguments, -5 not supported by this Windows.
 
 ## Build and test
 

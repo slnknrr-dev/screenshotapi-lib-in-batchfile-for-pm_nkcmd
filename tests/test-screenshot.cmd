@@ -13,6 +13,18 @@
 @call :rc 0 "build"
 @call "%N%" pm add "%~dp0..\dist\screenshot.nkpkg" >NUL
 @call :rc 0 "pm add"
+@rem every check runs once per build: NKCMD_HOST puts that build first, and a command it lacks (-9) still reaches the other
+@for %%H in (ps) do @call :suite %%H
+@set "NKCMD_HOST="
+@echo # %CHECKS% checks, %FAILS% failed
+@rmdir /s /q "%T%" 2>NUL
+@endlocal&@exit /b %FAILS%
+
+:suite
+@set "NKCMD_HOST=%~1"
+@echo # build: %~1
+@call "%N%" pm ls >"%T%\o.txt"
+@call :has "+%~1 " "the %~1 build is installed"
 @call "%N%" screenshot --help >"%T%\o.txt"
 @call :rc 0 "--help"
 @call :first "screenshot - screen captures to PNG, JPG or BMP" "--help: first line"
@@ -38,9 +50,7 @@
 @call "%N%" screenshot "%T%\x.png" region 0 0 0 5 >NUL 2>NUL
 @call :rc -1 "an empty region: -1"
 
-@echo # %CHECKS% checks, %FAILS% failed
-@rmdir /s /q "%T%" 2>NUL
-@endlocal&@exit /b %FAILS%
+@goto :eof
 
 :rc
 @set "GOT=%ERRORLEVEL%"
@@ -64,10 +74,10 @@
 
 :ok
 @set /a "CHECKS+=1"
-@echo ok %CHECKS% - %~1
+@echo ok %CHECKS% - [%NKCMD_HOST%] %~1
 @goto :eof
 
 :fail
 @set /a "CHECKS+=1, FAILS+=1"
-@echo not ok %CHECKS% - %~1
+@echo not ok %CHECKS% - [%NKCMD_HOST%] %~1
 @goto :eof

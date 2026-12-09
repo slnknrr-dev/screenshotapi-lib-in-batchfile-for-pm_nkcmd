@@ -1,4 +1,5 @@
 @rem screenshot: screen captures to PNG, JPG or BMP. nkcmd package, PowerShell build, ABI 1..1
+@rem nkcmd-features: screen monitor region
 @if not defined NKCMD_VER (@echo screenshot - part of nkcmd. Install it with: nkcmd pm add screenshot, then: nkcmd screenshot --help>&2&@"%WinDir%\System32\cmd.exe" /D /C exit /b -1&@goto :eof)
 @set /a ".screenshot.bad=((NKCMD_VER-1)|(1-NKCMD_VER))>>31"
 @if not "%.screenshot.bad%" == "0" (@set ".screenshot.bad="&@echo screenshot: needs nkcmd ABI 1, this nkcmd has ABI %NKCMD_VER%>&2&@"%WinDir%\System32\cmd.exe" /D /C exit /b -5&@goto :eof)
