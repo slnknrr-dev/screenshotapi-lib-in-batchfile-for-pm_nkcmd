@@ -9,7 +9,7 @@
 | builds | ps |
 | abi | 1 |
 
-Saves the whole desktop, one monitor or a rectangle to an image file. A package for [nkcmd](https://github.com/slnknrr-dev/nkcmd-cli-in-batchfile), the command set for Windows in one batch file: it does nothing on its own, run it through `nkcmd`. Builds: PowerShell.
+Saves the whole desktop, one monitor or a rectangle to an image file. A package for [nkcmd](https://github.com/slnknrr-dev/nkcmd-cli-in-batchfile-for-sysadmin), the command set for Windows in one batch file: it does nothing on its own, run it through `nkcmd`. Builds: PowerShell.
 
 ## Install
 
