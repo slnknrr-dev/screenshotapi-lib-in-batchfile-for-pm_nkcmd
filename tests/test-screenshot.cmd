@@ -33,7 +33,10 @@
 
 @call "%N%" screenshot "%T%\all.png" >"%T%\o.txt"
 @call :rc 0 "whole desktop: 0 failures"
-@call :first "OK SAVE %T%\all.png" "whole desktop: line"
+@rem the path is printed in its long form and %TEMP% may be 8.3 (C:\Users\RUNNER~1 on CI): compare the start and the end
+@set "GOT="
+@set /p GOT=<"%T%\o.txt"
+@if /i "%GOT:~0,8%%GOT:~-8%" == "OK SAVE \all.png" (@call :ok "whole desktop: line") else (@call :fail "whole desktop: line (got: %GOT%)")
 @set "Z=0"
 @for %%F in ("%T%\all.png") do @set "Z=%%~zF"
 @if %Z% GTR 1000 (@call :ok "whole desktop: an image") else (@call :fail "whole desktop: an image (%Z% bytes)")
